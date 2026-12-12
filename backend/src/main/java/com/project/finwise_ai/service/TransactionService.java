@@ -32,10 +32,14 @@ public class TransactionService {
     }
 
     public SummaryResponse summarize() {
+        return summarize(repository.findAll());
+    }
+
+    SummaryResponse summarize(List<Transaction> transactions) {
         BigDecimal income = BigDecimal.ZERO.setScale(2);
         BigDecimal expenses = BigDecimal.ZERO.setScale(2);
 
-        for (Transaction transaction : repository.findAll()) {
+        for (Transaction transaction : transactions) {
             switch (transaction.getType()) {
                 case INCOME -> income = income.add(transaction.getAmount());
                 case EXPENSE -> expenses = expenses.add(transaction.getAmount());

@@ -1,0 +1,70 @@
+.dashboard { max-width: 1120px; margin: auto; padding: 26px 24px 48px; display: grid; gap: 20px; }
+.dashboard-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand svg { color: #386457; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 25px; letter-spacing: -.04em; }
+h2 { font-size: 18px; letter-spacing: -.02em; }
+
+.summary-grid, .dashboard-grid { display: grid; gap: 16px; }
+.summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dashboard-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.panel, .summary-card { border: 1px solid #dce3d9; border-radius: 16px; background: #fff; padding: 22px; }
+.summary-card { display: grid; gap: 10px; }
+.summary-card.balance { background: #173c32; color: #fff; border-color: #173c32; }
+.summary-card h2 { font-size: 14px; }
+.summary-card p { font-size: clamp(1.65rem, 4vw, 2.4rem); font-weight: 700; letter-spacing: -.05em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.summary-icon { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 10px; background: #e6f0e6; color: #285e43; }
+.balance .summary-icon { background: #30584b; color: #e3f4ec; }
+.expense .summary-icon { background: #f7eadc; color: #895321; }
+
+.transaction-form { margin: 18px 0 0; border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.transaction-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.full-width { grid-column: 1 / -1; }
+input, select { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #ccd8d0; border-radius: 8px; background: #f9fbf8; color: inherit; }
+.primary, .secondary { border-radius: 8px; padding: 10px 14px; font-weight: 650; display: inline-flex; gap: 8px; justify-content: center; align-items: center; }
+.primary { background: #225440; color: #fff; border: 1px solid #225440; }
+.primary:hover { background: #163d30; }
+.secondary { background: #fff; color: #225440; border: 1px solid #95b2a3; }
+.secondary:hover { background: #e9f2eb; }
+.muted { color: #51665a; font-size: 14px; }
+.panel > .muted { margin-top: 8px; }
+
+.chart-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 18px; }
+.chart { min-width: 0; }
+.chart-legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 14px; }
+.chart-legend li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+.table-scroll { overflow-x: auto; margin-top: 13px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; text-align: left; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e5ebe4; }
+thead th { color: #51665a; background: #f5f8f3; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th, tbody td { overflow-wrap: anywhere; }
+.amount, .date { white-space: nowrap; }
+.amount { text-align: right; font-variant-numeric: tabular-nums; }
+.positive { color: #216346; }
+.delete { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #586b61; }
+.delete:hover { background: #fcebe8; color: #9b3021; }
+
+
+@media (max-width: 780px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .dashboard { padding: 16px 12px 30px; }
+  .panel { padding: 16px; }
+  .summary-grid { gap: 7px; }
+  .summary-card { padding: 10px; }
+  .summary-card p { font-size: 1.15rem; }
+  .chart-layout { grid-template-columns: 1fr; }
+}
+
+button:disabled { cursor: wait; opacity: .65; }
+
+.insights { background: #eef5ec; }
+.insights-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.insights h2 { display: flex; align-items: center; gap: 8px; }
+.insights .muted, .insights-text { margin-top: 10px; }
+.insights-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
